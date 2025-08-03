@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neural Signup Interface</title>
+    <style>
+      /* AI-Generated Quantum Color Palette */
+      :root {
+        --quantum-primary: #00f5ff;
+        --quantum-secondary: #ff006e;
+        --quantum-tertiary: #8338ec;
+        --quantum-accent: #3a86ff;
+        --neural-bg: #0a0a0f;
+        --neural-surface: rgba(15, 15, 25, 0.8);
+        --neural-glass: rgba(255, 255, 255, 0.05);
+        --neural-border: rgba(0, 245, 255, 0.2);
+        --neural-text: #e0e0ff;
+        --neural-text-dim: #a0a0c0;
+        --success-glow: #00ff88;
+        --error-glow: #ff4757;
+        --warning-glow: #ffa502;
+      }
+
+      [data-theme="light"] {
+        --neural-bg: #f8f9ff;
+        --neural-surface: rgba(255, 255, 255, 0.9);
+        --neural-glass: rgba(0, 0, 0, 0.05);
+        --neural-text: #2a2a40;
+        --neural-text-dim: #6a6a80;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont,
+          "Segoe UI", Roboto, sans-serif;
+        background: var(--neural-bg);
+        color: var(--neural-text);
+        overflow-x: hidden;
+        min-height: 100vh;
+      }
+
+      /* Cosmic Container */
+      .cosmic-container {
+        position: relative;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        background: radial-gradient(
+            circle at 20% 80%,
+            rgba(0, 245, 255, 0.1) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 80% 20%,
+            rgba(255, 0, 110, 0.1) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 40% 40%,
+            rgba(131, 56, 236, 0.1) 0%,
+            transparent 50%
+          ),
+          var(--neural-bg);
+      }
+
+      /* Particle Canvas */
+      .particle-canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      /* Ambient Light Orbs */
+      .light-orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(40px);
+        animation: float 8s ease-in-out infinite;
+        pointer-events: none;
+      }
+
+      .orb-1 {
+        width: 200px;
+        height: 200px;
+        background: radial-gradient(
+          circle,
+          var(--quantum-primary) 0%,
+          transparent 70%
+        );
+        top: 10%;
+        left: 10%;
+        animation-delay: 0s;
+      }
+
+      .orb-2 {
+        width: 150px;
+        height: 150px;
+        background: radial-gradient(
+          circle,
+          var(--quantum-secondary) 0%,
+          transparent 70%
+        );
+        top: 60%;
+        right: 15%;
+        animation-delay: -3s;
+      }
+
+      .orb-3 {
+        width: 180px;
+        height: 180px;
+        background: radial-gradient(
+          circle,
+          var(--quantum-tertiary) 0%,
+          transparent 70%
+        );
+        bottom: 20%;
+        left: 20%;
+        animation-delay: -6s;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px) rotate(0deg);
+        }
+        33% {
+          transform: translateY(-20px) rotate(120deg);
+        }
+        66% {
+          transform: translateY(10px) rotate(240deg);
+        }
+      }
+
+      /* Neural Interface */
+      .neural-interface {
+        position: relative;
+        z-index: 10;
+        width: 100%;
+        max-width: 480px;
+        background: var(--neural-surface);
+        backdrop-filter: blur(20px);
+        border: 1px solid var(--neural-border);
+        border-radius: 32px;
+        padding: 3rem 2.5rem;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3),
+          inset 0 1px 0 rgba(255, 255, 255, 0.1);
+        animation: interfaceEntry 1s ease-out;
+      }
+
+      @keyframes interfaceEntry {
+        from {
+          opacity: 0;
+          transform: translateY(30px) scale(0.95);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      /* Interface Header */
+      .interface-header {
+        text-align: center;
+        margin-bottom: 3rem;
+      }
+
+      .ai-logo {
+        position: relative;
+        width: 80px;
+        height: 80px;
+        margin: 0 auto 1.5rem;
+      }
+
+      .logo-core {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 20px;
+        height: 20px;
+        background: var(--quantum-primary);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        box-shadow: 0 0 20px var(--quantum-primary);
+        animation: pulse 2s ease-in-out infinite;
+      }
+
+      .logo-ring {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        border: 2px solid;
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        animation: rotate 10s linear infinite;
+      }
+
+      .ring-1 {
+        width: 40px;
+        height: 40px;
+        border-color: var(--quantum-primary);
+        animation-duration: 8s;
+      }
+
+      .ring-2 {
+        width: 60px;
+        height: 60px;
+        border-color: var(--quantum-secondary);
+        animation-duration: 12s;
+        animation-direction: reverse;
+      }
+
+      .ring-3 {
+        width: 80px;
+        height: 80px;
+        border-color: var(--quantum-tertiary);
+        animation-duration: 16s;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: translate(-50%, -50%) scale(1);
+        }
+        50% {
+          transform: translate(-50%, -50%) scale(1.2);
+        }
+      }
+
+      @keyframes rotate {
+        from {
+          transform: translate(-50%, -50%) rotate(0deg);
+        }
+        to {
+          transform: translate(-50%, -50%) rotate(360deg);
+        }
+      }
+
+      .interface-title {
+        font-size: 2rem;
+        font-weight: 700;
+        background: linear-gradient(
+          135deg,
+          var(--quantum-primary),
+          var(--quantum-secondary)
+        );
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 0.5rem;
+      }
+
+      .interface-subtitle {
+        font-size: 0.9rem;
+        color: var(--neural-text-dim);
+        font-weight: 300;
+      }
+
+      /* Quantum Form */
+      .quantum-form {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+      }
+
+      .field-container {
+        position: relative;
+      }
+
+      .field-wrapper {
+        position: relative;
+        overflow: hidden;
+        border-radius: 20px;
+      }
+
+      .neural-input {
+        width: 100%;
+        padding: 1.25rem 1.5rem;
+        background: var(--neural-glass);
+        border: 2px solid transparent;
+        border-radius: 20px;
+        color: var(--neural-text);
+        font-size: 1rem;
+        font-weight: 400;
+        outline: none;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        backdrop-filter: blur(10px);
+      }
+
+      .neural-input:focus {
+        border-color: var(--quantum-primary);
+        background: rgba(0, 245, 255, 0.05);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(0, 245, 255, 0.2);
+      }
+
+      .neural-input:valid {
+        border-color: var(--success-glow);
+      }
+
+      .neural-input:invalid:not(:placeholder-shown) {
+        border-color: var(--error-glow);
+      }
+
+      /* Floating Labels */
+      .floating-label {
+        position: absolute;
+        left: 1.5rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--neural-text-dim);
+        font-size: 1rem;
+        font-weight: 400;
+        pointer-events: none;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        background: var(--neural-bg);
+        padding: 0 0.5rem;
+        border-radius: 8px;
+      }
+
+      .neural-input:focus + .floating-label,
+      .neural-input:valid + .floating-label {
+        top: 0;
+        font-size: 0.8rem;
+        color: var(--quantum-primary);
+        transform: translateY(-50%);
+      }
+
+      /* Field Aura Effect */
+      .field-aura {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        border-radius: 20px;
+        background: linear-gradient(
+          45deg,
+          var(--quantum-primary),
+          var(--quantum-secondary)
+        );
+        opacity: 0;
+        filter: blur(20px);
+        transition: opacity 0.3s ease;
+        z-index: -1;
+      }
+
+      .neural-input:focus ~ .field-aura {
+        opacity: 0.3;
+      }
+
+      /* Field Particles */
+      .field-particles {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        pointer-events: none;
+        overflow: hidden;
+        border-radius: 20px;
+      }
+
+      .field-particles::before,
+      .field-particles::after {
+        content: "";
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        background: var(--quantum-primary);
+        border-radius: 50%;
+        opacity: 0;
+        animation: particleFloat 3s ease-in-out infinite;
+      }
+
+      .field-particles::before {
+        top: 20%;
+        left: 10%;
+        animation-delay: 0s;
+      }
+
+      .field-particles::after {
+        top: 60%;
+        right: 15%;
+        animation-delay: 1.5s;
+      }
+
+      @keyframes particleFloat {
+        0%,
+        100% {
+          opacity: 0;
+          transform: translateY(0);
+        }
+        50% {
+          opacity: 1;
+          transform: translateY(-10px);
+        }
+      }
+
+      /* Password Toggle */
+      .password-toggle {
+        position: absolute;
+        right: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: var(--neural-text-dim);
+        cursor: pointer;
+        padding: 0.5rem;
+        border-radius: 50%;
+        transition: all 0.3s ease;
+      }
+
+      .password-toggle:hover {
+        background: var(--neural-glass);
+        color: var(--quantum-primary);
+      }
+
+      /* Password Strength */
+      .password-strength {
+        margin-top: 0.75rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .strength-bar {
+        flex: 1;
+        height: 4px;
+        background: var(--neural-glass);
+        border-radius: 2px;
+        overflow: hidden;
+      }
+
+      .strength-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(
+          90deg,
+          var(--error-glow),
+          var(--warning-glow),
+          var(--success-glow)
+        );
+        border-radius: 2px;
+        transition: width 0.3s ease;
+      }
+
+      .strength-text {
+        font-size: 0.8rem;
+        color: var(--neural-text-dim);
+        min-width: 120px;
+      }
+
+      /* Validation Feedback */
+      .validation-feedback {
+        margin-top: 0.5rem;
+        font-size: 0.8rem;
+        color: var(--error-glow);
+        opacity: 0;
+        transform: translateY(-10px);
+        transition: all 0.3s ease;
+      }
+
+      .validation-feedback.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .validation-feedback.success {
+        color: var(--success-glow);
+      }
+
+      /* Quantum Button */
+      .quantum-button {
+        position: relative;
+        width: 100%;
+        padding: 1.25rem 2rem;
+        background: linear-gradient(
+          135deg,
+          var(--quantum-primary),
+          var(--quantum-secondary)
+        );
+        border: none;
+        border-radius: 20px;
+        color: white;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        overflow: hidden;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        margin-top: 1rem;
+      }
+
+      .quantum-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 35px rgba(0, 245, 255, 0.4);
+      }
+
+      .quantum-button:active {
+        transform: translateY(-1px);
+      }
+
+      .button-text {
+        position: relative;
+        z-index: 2;
+      }
+
+      .button-aura {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(
+          135deg,
+          var(--quantum-tertiary),
+          var(--quantum-accent)
+        );
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .quantum-button:hover .button-aura {
+        opacity: 1;
+      }
+
+      .button-ripple {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        transition: width 0.6s, height 0.6s;
+      }
+
+      .quantum-button:active .button-ripple {
+        width: 300px;
+        height: 300px;
+      }
+
+      /* AI Status */
+      .ai-status {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        margin-top: 2rem;
+        padding: 1rem;
+        background: var(--neural-glass);
+        border-radius: 16px;
+        border: 1px solid var(--neural-border);
+      }
+
+      .status-pulse {
+        width: 8px;
+        height: 8px;
+        background: var(--success-glow);
+        border-radius: 50%;
+        animation: statusPulse 2s ease-in-out infinite;
+      }
+
+      @keyframes statusPulse {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.5;
+          transform: scale(1.2);
+        }
+      }
+
+      .status-text {
+        font-size: 0.9rem;
+        color: var(--neural-text-dim);
+        font-weight: 400;
+      }
+
+      /* Theme Toggle */
+      .theme-toggle {
+        position: fixed;
+        top: 2rem;
+        right: 2rem;
+        width: 60px;
+        height: 60px;
+        background: var(--neural-surface);
+        border: 2px solid var(--neural-border);
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        backdrop-filter: blur(20px);
+        transition: all 0.3s ease;
+        z-index: 100;
+      }
+
+      .theme-toggle:hover {
+        transform: scale(1.1);
+        box-shadow: 0 10px 25px rgba(0, 245, 255, 0.3);
+      }
+
+      .toggle-orb {
+        width: 20px;
+        height: 20px;
+        background: linear-gradient(
+          135deg,
+          var(--quantum-primary),
+          var(--quantum-secondary)
+        );
+        border-radius: 50%;
+        transition: all 0.3s ease;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 768px) {
+        .cosmic-container {
+          padding: 1rem;
+        }
+
+        .neural-interface {
+          padding: 2rem 1.5rem;
+          border-radius: 24px;
+        }
+
+        .interface-title {
+          font-size: 1.75rem;
+        }
+
+        .quantum-form {
+          gap: 1.5rem;
+        }
+
+        .neural-input {
+          padding: 1rem 1.25rem;
+        }
+
+        .floating-label {
+          left: 1.25rem;
+        }
+
+        .theme-toggle {
+          top: 1rem;
+          right: 1rem;
+          width: 50px;
+          height: 50px;
+        }
+
+        .toggle-orb {
+          width: 16px;
+          height: 16px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .neural-interface {
+          padding: 1.5rem 1rem;
+          border-radius: 20px;
+        }
+
+        .interface-title {
+          font-size: 1.5rem;
+        }
+
+        .ai-logo {
+          width: 60px;
+          height: 60px;
+        }
+
+        .logo-core {
+          width: 16px;
+          height: 16px;
+        }
+
+        .ring-1 {
+          width: 30px;
+          height: 30px;
+        }
+        .ring-2 {
+          width: 45px;
+          height: 45px;
+        }
+        .ring-3 {
+          width: 60px;
+          height: 60px;
+        }
+      }
+
+      /* Loading States */
+      .loading {
+        pointer-events: none;
+        opacity: 0.7;
+      }
+
+      .loading .button-text::after {
+        content: "";
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+        border: 2px solid transparent;
+        border-top: 2px solid currentColor;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin-left: 0.5rem;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Success Animation */
+      @keyframes successPulse {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      .success-animation {
+        animation: successPulse 0.6s ease-out;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="cosmic-container">
+      <!-- Particle Canvas Background -->
+      <canvas id="particleCanvas" class="particle-canvas"></canvas>
+
+      <!-- Ambient Light Orbs -->
+      <div class="light-orb orb-1"></div>
+      <div class="light-orb orb-2"></div>
+      <div class="light-orb orb-3"></div>
+
+      <!-- Main Signup Interface -->
+      <div class="neural-interface">
+        <div class="interface-header">
+          <div class="ai-logo">
+            <div class="logo-core"></div>
+            <div class="logo-ring ring-1"></div>
+            <div class="logo-ring ring-2"></div>
+            <div class="logo-ring ring-3"></div>
+          </div>
+          <h1 class="interface-title">Neural Access Portal</h1>
+          <p class="interface-subtitle">
+            Designed by AI • Beyond Human Imagination
+          </p>
+        </div>
+
+        <form class="quantum-form" id="signupForm">
+          <!-- Full Name Field -->
+          <div class="field-container">
+            <div class="field-wrapper">
+              <input type="text" id="fullName" class="neural-input" required />
+              <label for="fullName" class="floating-label">Full Name</label>
+              <div class="field-aura"></div>
+              <div class="field-particles"></div>
+            </div>
+            <div class="validation-feedback"></div>
+          </div>
+
+          <!-- Email Field -->
+          <div class="field-container">
+            <div class="field-wrapper">
+              <input type="email" id="email" class="neural-input" required />
+              <label for="email" class="floating-label">Email Address</label>
+              <div class="field-aura"></div>
+              <div class="field-particles"></div>
+            </div>
+            <div class="validation-feedback"></div>
+          </div>
+
+          <!-- Password Field -->
+          <div class="field-container">
+            <div class="field-wrapper">
+              <input
+                type="password"
+                id="password"
+                class="neural-input"
+                required
+              />
+              <label for="password" class="floating-label">Password</label>
+              <div class="field-aura"></div>
+              <div class="field-particles"></div>
+              <button type="button" class="password-toggle" id="passwordToggle">
+                <span class="toggle-icon">👁</span>
+              </button>
+            </div>
+            <div class="password-strength">
+              <div class="strength-bar">
+                <div class="strength-fill"></div>
+              </div>
+              <span class="strength-text">Password Strength</span>
+            </div>
+            <div class="validation-feedback"></div>
+          </div>
+
+          <!-- Confirm Password Field -->
+          <div class="field-container">
+            <div class="field-wrapper">
+              <input
+                type="password"
+                id="confirmPassword"
+                class="neural-input"
+                required
+              />
+              <label for="confirmPassword" class="floating-label"
+                >Confirm Password</label
+              >
+              <div class="field-aura"></div>
+              <div class="field-particles"></div>
+            </div>
+            <div class="validation-feedback"></div>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="quantum-button" id="submitBtn">
+            <span class="button-text">Initialize Neural Link</span>
+            <div class="button-aura"></div>
+            <div class="button-particles"></div>
+            <div class="button-ripple"></div>
+          </button>
+        </form>
+
+        <!-- AI Status Indicator -->
+        <div class="ai-status">
+          <div class="status-pulse"></div>
+          <span class="status-text">AI Interface Active</span>
+        </div>
+      </div>
+
+      <!-- Theme Toggle -->
+      <button class="theme-toggle" id="themeToggle">
+        <div class="toggle-orb"></div>
+      </button>
+    </div>
+
+    <script>
+      class NeuralSignupInterface {
+        constructor() {
+          this.form = document.getElementById("signupForm");
+          this.inputs = document.querySelectorAll(".neural-input");
+          this.submitBtn = document.getElementById("submitBtn");
+          this.themeToggle = document.getElementById("themeToggle");
+          this.particleCanvas = document.getElementById("particleCanvas");
+          this.ctx = this.particleCanvas.getContext("2d");
+          this.particles = [];
+          this.theme = "dark";
+
+          this.init();
+        }
+
+        init() {
+          this.setupCanvas();
+          this.createParticles();
+          this.animateParticles();
+          this.setupEventListeners();
+          this.setupFormValidation();
+          this.setupPasswordStrength();
+          this.setupThemeToggle();
+          this.addMicroInteractions();
+        }
+
+        setupCanvas() {
+          const resizeCanvas = () => {
+            this.particleCanvas.width = window.innerWidth;
+            this.particleCanvas.height = window.innerHeight;
+          };
+
+          resizeCanvas();
+          window.addEventListener("resize", resizeCanvas);
+        }
+
+        createParticles() {
+          const particleCount = Math.min(
+            50,
+            Math.floor(window.innerWidth / 20)
+          );
+
+          for (let i = 0; i < particleCount; i++) {
+            this.particles.push({
+              x: Math.random() * this.particleCanvas.width,
+              y: Math.random() * this.particleCanvas.height,
+              vx: (Math.random() - 0.5) * 0.5,
+              vy: (Math.random() - 0.5) * 0.5,
+              size: Math.random() * 2 + 1,
+              opacity: Math.random() * 0.5 + 0.2,
+              color: this.getRandomColor(),
+            });
+          }
+        }
+
+        getRandomColor() {
+          const colors = ["#00f5ff", "#ff006e", "#8338ec", "#3a86ff"];
+          return colors[Math.floor(Math.random() * colors.length)];
+        }
+
+        animateParticles() {
+          this.ctx.clearRect(
+            0,
+            0,
+            this.particleCanvas.width,
+            this.particleCanvas.height
+          );
+
+          this.particles.forEach((particle, index) => {
+            // Update position
+            particle.x += particle.vx;
+            particle.y += particle.vy;
+
+            // Bounce off edges
+            if (particle.x <= 0 || particle.x >= this.particleCanvas.width) {
+              particle.vx *= -1;
+            }
+            if (particle.y <= 0 || particle.y >= this.particleCanvas.height) {
+              particle.vy *= -1;
+            }
+
+            // Draw particle
+            this.ctx.beginPath();
+            this.ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+            this.ctx.fillStyle =
+              particle.color +
+              Math.floor(particle.opacity * 255)
+                .toString(16)
+                .padStart(2, "0");
+            this.ctx.fill();
+
+            // Draw connections
+            this.particles.forEach((otherParticle, otherIndex) => {
+              if (index !== otherIndex) {
+                const dx = particle.x - otherParticle.x;
+                const dy = particle.y - otherParticle.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+
+                if (distance < 100) {
+                  this.ctx.beginPath();
+                  this.ctx.moveTo(particle.x, particle.y);
+                  this.ctx.lineTo(otherParticle.x, otherParticle.y);
+                  this.ctx.strokeStyle =
+                    particle.color +
+                    Math.floor((1 - distance / 100) * 50)
+                      .toString(16)
+                      .padStart(2, "0");
+                  this.ctx.lineWidth = 0.5;
+                  this.ctx.stroke();
+                }
+              }
+            });
+          });
+
+          requestAnimationFrame(() => this.animateParticles());
+        }
+
+        setupEventListeners() {
+          // Form submission
+          this.form.addEventListener("submit", (e) => this.handleSubmit(e));
+
+          // Input focus effects
+          this.inputs.forEach((input) => {
+            input.addEventListener("focus", (e) => this.handleInputFocus(e));
+            input.addEventListener("blur", (e) => this.handleInputBlur(e));
+            input.addEventListener("input", (e) => this.handleInputChange(e));
+          });
+
+          // Password toggle
+          const passwordToggle = document.getElementById("passwordToggle");
+          passwordToggle.addEventListener("click", () =>
+            this.togglePasswordVisibility()
+          );
+        }
+
+        setupFormValidation() {
+          const validationRules = {
+            fullName: {
+              required: true,
+              minLength: 2,
+              pattern: /^[a-zA-Z\s]+$/,
+              message: "Please enter a valid full name",
+            },
+            email: {
+              required: true,
+              pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+              message: "Please enter a valid email address",
+            },
+            password: {
+              required: true,
+              minLength: 8,
+              pattern:
+                /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]/,
+              message:
+                "Password must contain uppercase, lowercase, number, and special character",
+            },
+            confirmPassword: {
+              required: true,
+              match: "password",
+              message: "Passwords do not match",
+            },
+          };
+
+          this.validationRules = validationRules;
+        }
+
+        setupPasswordStrength() {
+          const passwordInput = document.getElementById("password");
+          const strengthFill = document.querySelector(".strength-fill");
+          const strengthText = document.querySelector(".strength-text");
+
+          passwordInput.addEventListener("input", (e) => {
+            const password = e.target.value;
+            const strength = this.calculatePasswordStrength(password);
+
+            strengthFill.style.width = `${strength.percentage}%`;
+            strengthText.textContent = strength.text;
+
+            // Update color based on strength
+            if (strength.percentage < 30) {
+              strengthFill.style.background = "var(--error-glow)";
+            } else if (strength.percentage < 70) {
+              strengthFill.style.background = "var(--warning-glow)";
+            } else {
+              strengthFill.style.background = "var(--success-glow)";
+            }
+          });
+        }
+
+        calculatePasswordStrength(password) {
+          let score = 0;
+          const feedback = [];
+
+          if (password.length >= 8) score += 25;
+          else feedback.push("8+ characters");
+
+          if (/[a-z]/.test(password)) score += 25;
+          else feedback.push("lowercase");
+
+          if (/[A-Z]/.test(password)) score += 25;
+          else feedback.push("uppercase");
+
+          if (/\d/.test(password)) score += 25;
+          else feedback.push("number");
+
+          if (/[@$!%*?&]/.test(password)) score += 25;
+          else feedback.push("special char");
+
+          const strengthLevels = {
+            0: "Very Weak",
+            25: "Weak",
+            50: "Fair",
+            75: "Good",
+            100: "Strong",
+            125: "Very Strong",
+          };
+
+          return {
+            percentage: Math.min(score, 100),
+            text: strengthLevels[score] || "Very Weak",
+          };
+        }
+
+        validateField(fieldName, value) {
+          const rules = this.validationRules[fieldName];
+          if (!rules) return { valid: true };
+
+          if (rules.required && !value.trim()) {
+            return { valid: false, message: `${fieldName} is required` };
+          }
+
+          if (rules.minLength && value.length < rules.minLength) {
+            return {
+              valid: false,
+              message: `Minimum ${rules.minLength} characters required`,
+            };
+          }
+
+          if (rules.pattern && !rules.pattern.test(value)) {
+            return { valid: false, message: rules.message };
+          }
+
+          if (rules.match) {
+            const matchField = document.getElementById(rules.match);
+            if (value !== matchField.value) {
+              return { valid: false, message: rules.message };
+            }
+          }
+
+          return { valid: true };
+        }
+
+        showValidationFeedback(fieldName, validation) {
+          const container = document
+            .querySelector(`#${fieldName}`)
+            .closest(".field-container");
+          const feedback = container.querySelector(".validation-feedback");
+
+          if (validation.valid) {
+            feedback.classList.remove("show");
+            feedback.classList.add("success");
+            feedback.textContent = "✓ Valid";
+            setTimeout(() => feedback.classList.add("show"), 100);
+          } else {
+            feedback.classList.remove("success");
+            feedback.textContent = validation.message;
+            feedback.classList.add("show");
+          }
+        }
+
+        handleInputFocus(e) {
+          const wrapper = e.target.closest(".field-wrapper");
+          wrapper.style.transform = "translateY(-2px)";
+
+          // Add particle effect
+          this.createFieldParticles(wrapper);
+        }
+
+        handleInputBlur(e) {
+          const wrapper = e.target.closest(".field-wrapper");
+          wrapper.style.transform = "translateY(0)";
+        }
+
+        handleInputChange(e) {
+          const fieldName = e.target.id;
+          const value = e.target.value;
+          const validation = this.validateField(fieldName, value);
+
+          this.showValidationFeedback(fieldName, validation);
+
+          // Real-time visual feedback
+          if (value) {
+            if (validation.valid) {
+              e.target.style.borderColor = "var(--success-glow)";
+            } else {
+              e.target.style.borderColor = "var(--error-glow)";
+            }
+          }
+        }
+
+        createFieldParticles(wrapper) {
+          const particles = wrapper.querySelector(".field-particles");
+
+          // Create temporary particles
+          for (let i = 0; i < 3; i++) {
+            const particle = document.createElement("div");
+            particle.style.cssText = `
+                position: absolute;
+                width: 4px;
+                height: 4px;
+                background: var(--quantum-primary);
+                border-radius: 50%;
+                pointer-events: none;
+                top: ${Math.random() * 100}%;
+                left: ${Math.random() * 100}%;
+                animation: particleFloat 2s ease-out forwards;
+            `;
+
+            particles.appendChild(particle);
+
+            setTimeout(() => particle.remove(), 2000);
+          }
+        }
+
+        togglePasswordVisibility() {
+          const passwordInput = document.getElementById("password");
+          const toggleIcon = document.querySelector(".toggle-icon");
+
+          if (passwordInput.type === "password") {
+            passwordInput.type = "text";
+            toggleIcon.textContent = "🙈";
+          } else {
+            passwordInput.type = "password";
+            toggleIcon.textContent = "👁";
+          }
+        }
+
+        setupThemeToggle() {
+          this.themeToggle.addEventListener("click", () => {
+            this.theme = this.theme === "dark" ? "light" : "dark";
+            document.documentElement.setAttribute("data-theme", this.theme);
+
+            // Animate theme transition
+            document.body.style.transition = "all 0.3s ease";
+            setTimeout(() => {
+              document.body.style.transition = "";
+            }, 300);
+          });
+        }
+
+        addMicroInteractions() {
+          // Button hover effects
+          this.submitBtn.addEventListener("mouseenter", () => {
+            this.submitBtn.style.transform = "translateY(-3px) scale(1.02)";
+          });
+
+          this.submitBtn.addEventListener("mouseleave", () => {
+            this.submitBtn.style.transform = "translateY(0) scale(1)";
+          });
+
+          // Input morphing effects
+          this.inputs.forEach((input) => {
+            input.addEventListener("focus", () => {
+              input.style.borderRadius = "25px";
+            });
+
+            input.addEventListener("blur", () => {
+              input.style.borderRadius = "20px";
+            });
+          });
+        }
+
+        async handleSubmit(e) {
+          e.preventDefault();
+
+          // Validate all fields
+          let isValid = true;
+          const formData = new FormData(this.form);
+
+          this.inputs.forEach((input) => {
+            const validation = this.validateField(input.id, input.value);
+            this.showValidationFeedback(input.id, validation);
+            if (!validation.valid) isValid = false;
+          });
+
+          if (!isValid) {
+            this.shakeForm();
+            return;
+          }
+
+          // Show loading state
+          this.submitBtn.classList.add("loading");
+          this.submitBtn.querySelector(".button-text").textContent =
+            "Initializing Neural Link";
+
+          // Simulate API call
+          await this.simulateSignup();
+
+          // Success animation
+          this.showSuccessState();
+        }
+
+        shakeForm() {
+          const signupInterface = document.querySelector(".neural-interface");
+          signupInterface.style.animation = "shake 0.5s ease-in-out";
+
+          setTimeout(() => {
+            signupInterface.style.animation = "";
+          }, 500);
+
+          // Add shake keyframes if not exists
+          if (!document.querySelector("#shake-keyframes")) {
+            const style = document.createElement("style");
+            style.id = "shake-keyframes";
+            style.textContent = `
+                @keyframes shake {
+                    0%, 100% { transform: translateX(0); }
+                    25% { transform: translateX(-5px); }
+                    75% { transform: translateX(5px); }
+                }
+            `;
+            document.head.appendChild(style);
+          }
+        }
+
+        async simulateSignup() {
+          return new Promise((resolve) => {
+            setTimeout(resolve, 2000);
+          });
+        }
+
+        showSuccessState() {
+          this.submitBtn.classList.remove("loading");
+          this.submitBtn.classList.add("success-animation");
+          this.submitBtn.querySelector(".button-text").textContent =
+            "✓ Neural Link Established";
+          this.submitBtn.style.background =
+            "linear-gradient(135deg, var(--success-glow), #00cc6a)";
+
+          // Create success particles
+          this.createSuccessParticles();
+
+          // Update AI status
+          const statusText = document.querySelector(".status-text");
+          statusText.textContent = "Neural Link Active • Welcome to the Future";
+
+          setTimeout(() => {
+            alert(
+              "Welcome to the Neural Network! Your account has been created successfully."
+            );
+          }, 1000);
+        }
+
+        createSuccessParticles() {
+          const container = document.querySelector(".cosmic-container");
+
+          for (let i = 0; i < 20; i++) {
+            const particle = document.createElement("div");
+            particle.style.cssText = `
+                position: absolute;
+                width: 6px;
+                height: 6px;
+                background: var(--success-glow);
+                border-radius: 50%;
+                pointer-events: none;
+                top: 50%;
+                left: 50%;
+                z-index: 1000;
+                animation: successParticle 2s ease-out forwards;
+                animation-delay: ${i * 0.1}s;
+            `;
+
+            container.appendChild(particle);
+
+            setTimeout(() => particle.remove(), 2000);
+          }
+
+          // Add success particle keyframes
+          if (!document.querySelector("#success-particle-keyframes")) {
+            const style = document.createElement("style");
+            style.id = "success-particle-keyframes";
+            style.textContent = `
+                @keyframes successParticle {
+                    0% {
+                        opacity: 1;
+                        transform: translate(-50%, -50%) scale(0);
+                    }
+                    50% {
+                        opacity: 1;
+                        transform: translate(
+                            calc(-50% + ${Math.random() * 200 - 100}px),
+                            calc(-50% + ${Math.random() * 200 - 100}px)
+                        ) scale(1);
+                    }
+                    100% {
+                        opacity: 0;
+                        transform: translate(
+                            calc(-50% + ${Math.random() * 400 - 200}px),
+                            calc(-50% + ${Math.random() * 400 - 200}px)
+                        ) scale(0);
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+          }
+        }
+      }
+
+      // Initialize the Neural Signup Interface
+      document.addEventListener("DOMContentLoaded", () => {
+        new NeuralSignupInterface();
+      });
+
+      // Add some additional AI-like behaviors
+      document.addEventListener("mousemove", (e) => {
+        const orbs = document.querySelectorAll(".light-orb");
+        const mouseX = e.clientX / window.innerWidth;
+        const mouseY = e.clientY / window.innerHeight;
+
+        orbs.forEach((orb, index) => {
+          const speed = (index + 1) * 0.02;
+          const x = mouseX * 20 * speed;
+          const y = mouseY * 20 * speed;
+
+          orb.style.transform = `translate(${x}px, ${y}px)`;
+        });
+      });
+
+      // Add typing sound effect simulation (visual feedback)
+      document.addEventListener("keydown", (e) => {
+        if (e.target.classList.contains("neural-input")) {
+          const wrapper = e.target.closest(".field-wrapper");
+          wrapper.style.boxShadow = "0 0 20px rgba(0, 245, 255, 0.3)";
+
+          setTimeout(() => {
+            wrapper.style.boxShadow = "";
+          }, 100);
+        }
+      });
+    </script>
+  </body>
+</html>

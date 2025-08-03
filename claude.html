@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neural Signup - AI Generated Interface</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --quantum-purple: #8B5CF6;
+            --quantum-pink: #EC4899;
+            --quantum-cyan: #06B6D4;
+            --quantum-amber: #F59E0B;
+            --neural-dark: #0F0F23;
+            --neural-darker: #050510;
+            --neural-medium: #1A1A2E;
+            --neural-light: #16213E;
+            --glass-white: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --success-glow: #10B981;
+            --error-glow: #EF4444;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--neural-darker);
+            color: white;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        /* Neural Background Animation */
+        .neural-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(135deg, var(--neural-darker) 0%, var(--neural-dark) 50%, var(--neural-medium) 100%);
+        }
+        
+        .neural-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, var(--quantum-purple) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, var(--quantum-cyan) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, var(--quantum-pink) 0%, transparent 50%);
+            opacity: 0.1;
+            animation: neuralPulse 8s ease-in-out infinite alternate;
+        }
+        
+        @keyframes neuralPulse {
+            0% { opacity: 0.1; transform: scale(1); }
+            100% { opacity: 0.2; transform: scale(1.1); }
+        }
+        
+        /* Floating Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--quantum-cyan);
+            border-radius: 50%;
+            animation: float 20s linear infinite;
+            opacity: 0.6;
+        }
+        
+        .particle:nth-child(2n) {
+            background: var(--quantum-purple);
+            animation-duration: 25s;
+        }
+        
+        .particle:nth-child(3n) {
+            background: var(--quantum-pink);
+            animation-duration: 15s;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Main Container */
+        .container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+        }
+        
+        /* Signup Card */
+        .signup-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 3rem;
+            width: 100%;
+            max-width: 480px;
+            position: relative;
+            box-shadow: 
+                0 25px 50px -12px rgba(0, 0, 0, 0.25),
+                0 0 0 1px rgba(255, 255, 255, 0.1);
+            transform: translateY(0);
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        
+        .signup-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 35px 70px -12px rgba(0, 0, 0, 0.35),
+                0 0 0 1px rgba(255, 255, 255, 0.2);
+        }
+        
+        .signup-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 24px;
+            padding: 2px;
+            background: linear-gradient(135deg, var(--quantum-purple), var(--quantum-cyan), var(--quantum-pink));
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.6s ease;
+        }
+        
+        .signup-card:hover::before {
+            opacity: 0.8;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .logo {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--quantum-purple), var(--quantum-cyan));
+            border-radius: 16px;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            font-size: 1.5rem;
+            animation: logoFloat 4s ease-in-out infinite;
+        }
+        
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+        
+        .title {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--quantum-purple), var(--quantum-cyan), var(--quantum-pink));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+        
+        .subtitle {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1rem;
+            font-weight: 400;
+        }
+        
+        /* Form Styles */
+        .form {
+            space-y: 2rem;
+        }
+        
+        .form-group {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        .form-input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.08);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 1.25rem 1.5rem;
+            font-size: 1rem;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            backdrop-filter: blur(10px);
+        }
+        
+        .form-input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.12);
+            border-color: var(--quantum-cyan);
+            box-shadow: 
+                0 0 0 4px rgba(6, 182, 212, 0.2),
+                0 8px 25px -5px rgba(6, 182, 212, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .form-input:focus::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+            transform: translateY(-2px);
+        }
+        
+        /* Floating Labels */
+        .form-label {
+            position: absolute;
+            left: 1.5rem;
+            top: 1.25rem;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 1rem;
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            background: linear-gradient(135deg, var(--neural-darker), var(--neural-medium));
+            padding: 0 0.5rem;
+            border-radius: 8px;
+        }
+        
+        .form-input:focus + .form-label,
+        .form-input:not(:placeholder-shown) + .form-label {
+            top: -0.75rem;
+            font-size: 0.875rem;
+            color: var(--quantum-cyan);
+            background: var(--neural-darker);
+        }
+        
+        /* Password Strength Meter */
+        .password-strength {
+            margin-top: 0.75rem;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 2px;
+            overflow: hidden;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .password-strength.visible {
+            opacity: 1;
+        }
+        
+        .strength-bar {
+            height: 100%;
+            width: 0%;
+            border-radius: 2px;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .strength-weak { background: var(--error-glow); width: 25%; }
+        .strength-fair { background: var(--quantum-amber); width: 50%; }
+        .strength-good { background: var(--quantum-cyan); width: 75%; }
+        .strength-strong { background: var(--success-glow); width: 100%; }
+        
+        /* Error Messages */
+        .error-message {
+            color: var(--error-glow);
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .error-message.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--quantum-purple), var(--quantum-cyan));
+            border: none;
+            border-radius: 16px;
+            padding: 1.25rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            margin-top: 2rem;
+        }
+        
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s ease;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px -5px rgba(139, 92, 246, 0.4);
+        }
+        
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+        
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+        
+        .submit-btn.loading {
+            pointer-events: none;
+        }
+        
+        .submit-btn.loading .btn-text {
+            opacity: 0;
+        }
+        
+        .submit-btn.loading .loading-spinner {
+            opacity: 1;
+        }
+        
+        .loading-spinner {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 24px;
+            height: 24px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top: 2px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        @keyframes spin {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        
+        /* Success Animation */
+        .success-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--quantum-purple), var(--quantum-cyan));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            z-index: 1000;
+        }
+        
+        .success-overlay.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .success-content {
+            text-align: center;
+            transform: scale(0.8);
+            transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .success-overlay.visible .success-content {
+            transform: scale(1);
+        }
+        
+        .success-icon {
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            font-size: 3rem;
+        }
+        
+        .success-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .success-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.8;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .signup-card {
+                padding: 2rem;
+            }
+            
+            .title {
+                font-size: 1.75rem;
+            }
+            
+            .form-input {
+                padding: 1rem 1.25rem;
+            }
+            
+            .form-label {
+                left: 1.25rem;
+                top: 1rem;
+            }
+            
+            .form-input:focus + .form-label,
+            .form-input:not(:placeholder-shown) + .form-label {
+                top: -0.75rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .signup-card {
+                padding: 1.5rem;
+            }
+            
+            .title {
+                font-size: 1.5rem;
+            }
+            
+            .success-title {
+                font-size: 2rem;
+            }
+            
+            .success-subtitle {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="neural-bg"></div>
+    
+    <div class="particles" id="particles"></div>
+    
+    <div class="container">
+        <div class="signup-card">
+            <div class="header">
+                <div class="logo">AI</div>
+                <h1 class="title">Neural Signup</h1>
+                <p class="subtitle">Join the future of intelligent interfaces</p>
+            </div>
+            
+            <form class="form" id="signupForm">
+                <div class="form-group">
+                    <input type="text" class="form-input" id="fullName" placeholder="Full Name" required>
+                    <label class="form-label" for="fullName">Full Name</label>
+                    <div class="error-message" id="fullNameError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <input type="email" class="form-input" id="email" placeholder="Email Address" required>
+                    <label class="form-label" for="email">Email Address</label>
+                    <div class="error-message" id="emailError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <input type="password" class="form-input" id="password" placeholder="Password" required>
+                    <label class="form-label" for="password">Password</label>
+                    <div class="password-strength" id="passwordStrength">
+                        <div class="strength-bar" id="strengthBar"></div>
+                    </div>
+                    <div class="error-message" id="passwordError"></div>
+                </div>
+                
+                <div class="form-group">
+                    <input type="password" class="form-input" id="confirmPassword" placeholder="Confirm Password" required>
+                    <label class="form-label" for="confirmPassword">Confirm Password</label>
+                    <div class="error-message" id="confirmPasswordError"></div>
+                </div>
+                
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <span class="btn-text">Create Neural Account</span>
+                    <div class="loading-spinner"></div>
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <div class="success-overlay" id="successOverlay">
+        <div class="success-content">
+            <div class="success-icon">✓</div>
+            <h2 class="success-title">Neural Link Established</h2>
+            <p class="success-subtitle">Welcome to the future</p>
+        </div>
+    </div>
+    
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        // Form validation
+        class FormValidator {
+            constructor() {
+                this.form = document.getElementById('signupForm');
+                this.inputs = {
+                    fullName: document.getElementById('fullName'),
+                    email: document.getElementById('email'),
+                    password: document.getElementById('password'),
+                    confirmPassword: document.getElementById('confirmPassword')
+                };
+                this.errors = {
+                    fullName: document.getElementById('fullNameError'),
+                    email: document.getElementById('emailError'),
+                    password: document.getElementById('passwordError'),
+                    confirmPassword: document.getElementById('confirmPasswordError')
+                };
+                this.submitBtn = document.getElementById('submitBtn');
+                this.passwordStrength = document.getElementById('passwordStrength');
+                this.strengthBar = document.getElementById('strengthBar');
+                
+                this.initEventListeners();
+            }
+            
+            initEventListeners() {
+                // Real-time validation
+                Object.keys(this.inputs).forEach(key => {
+                    this.inputs[key].addEventListener('blur', () => this.validateField(key));
+                    this.inputs[key].addEventListener('input', () => this.clearError(key));
+                });
+                
+                // Password strength meter
+                this.inputs.password.addEventListener('input', () => this.updatePasswordStrength());
+                this.inputs.password.addEventListener('focus', () => {
+                    this.passwordStrength.classList.add('visible');
+                });
+                
+                // Form submission
+                this.form.addEventListener('submit', (e) => this.handleSubmit(e));
+            }
+            
+            validateField(fieldName) {
+                const input = this.inputs[fieldName];
+                const value = input.value.trim();
+                let isValid = true;
+                let errorMessage = '';
+                
+                switch (fieldName) {
+                    case 'fullName':
+                        if (!value) {
+                            errorMessage = 'Full name is required';
+                            isValid = false;
+                        } else if (value.length < 2) {
+                            errorMessage = 'Full name must be at least 2 characters';
+                            isValid = false;
+                        }
+                        break;
+                        
+                    case 'email':
+                        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                        if (!value) {
+                            errorMessage = 'Email is required';
+                            isValid = false;
+                        } else if (!emailRegex.test(value)) {
+                            errorMessage = 'Please enter a valid email address';
+                            isValid = false;
+                        }
+                        break;
+                        
+                    case 'password':
+                        if (!value) {
+                            errorMessage = 'Password is required';
+                            isValid = false;
+                        } else if (value.length < 8) {
+                            errorMessage = 'Password must be at least 8 characters';
+                            isValid = false;
+                        }
+                        break;
+                        
+                    case 'confirmPassword':
+                        if (!value) {
+                            errorMessage = 'Please confirm your password';
+                            isValid = false;
+                        } else if (value !== this.inputs.password.value) {
+                            errorMessage = 'Passwords do not match';
+                            isValid = false;
+                        }
+                        break;
+                }
+                
+                this.showError(fieldName, errorMessage);
+                this.updateFieldState(fieldName, isValid);
+                return isValid;
+            }
+            
+            updatePasswordStrength() {
+                const password = this.inputs.password.value;
+                const strength = this.calculatePasswordStrength(password);
+                
+                this.strengthBar.className = 'strength-bar';
+                
+                if (password.length === 0) {
+                    this.passwordStrength.classList.remove('visible');
+                    return;
+                }
+                
+                this.passwordStrength.classList.add('visible');
+                
+                if (strength >= 4) {
+                    this.strengthBar.classList.add('strength-strong');
+                } else if (strength >= 3) {
+                    this.strengthBar.classList.add('strength-good');
+                } else if (strength >= 2) {
+                    this.strengthBar.classList.add('strength-fair');
+                } else {
+                    this.strengthBar.classList.add('strength-weak');
+                }
+            }
+            
+            calculatePasswordStrength(password) {
+                let strength = 0;
+                
+                if (password.length >= 8) strength++;
+                if (/[a-z]/.test(password)) strength++;
+                if (/[A-Z]/.test(password)) strength++;
+                if (/[0-9]/.test(password)) strength++;
+                if (/[^A-Za-z0-9]/.test(password)) strength++;
+                
+                return strength;
+            }
+            
+            showError(fieldName, message) {
+                const errorElement = this.errors[fieldName];
+                if (message) {
+                    errorElement.textContent = message;
+                    errorElement.classList.add('visible');
+                } else {
+                    errorElement.classList.remove('visible');
+                }
+            }
+            
+            clearError(fieldName) {
+                this.errors[fieldName].classList.remove('visible');
+            }
+            
+            updateFieldState(fieldName, isValid) {
+                const input = this.inputs[fieldName];
+                if (isValid) {
+                    input.style.borderColor = 'var(--success-glow)';
+                    input.style.boxShadow = '0 0 0 4px rgba(16, 185, 129, 0.2)';
+                } else {
+                    input.style.borderColor = 'var(--error-glow)';
+                    input.style.boxShadow = '0 0 0 4px rgba(239, 68, 68, 0.2)';
+                }
+                
+                setTimeout(() => {
+                    if (isValid) {
+                        input.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+                        input.style.boxShadow = 'none';
+                    }
+                }, 2000);
+            }
+            
+            validateForm() {
+                let isFormValid = true;
+                
+                Object.keys(this.inputs).forEach(fieldName => {
+                    if (!this.validateField(fieldName)) {
+                        isFormValid = false;
+                    }
+                });
+                
+                return isFormValid;
+            }
+            
+            async handleSubmit(e) {
+                e.preventDefault();
+                
+                if (!this.validateForm()) {
+                    return;
+                }
+                
+                // Show loading state
+                this.submitBtn.classList.add('loading');
+                
+                // Simulate API call
+                await new Promise(resolve => setTimeout(resolve, 2000));
+                
+                // Show success
+                this.showSuccess();
+            }
+            
+            showSuccess() {
+                const successOverlay = document.getElementById('successOverlay');
+                successOverlay.classList.add('visible');
+                
+                setTimeout(() => {
+                    successOverlay.classList.remove('visible');
+                    this.form.reset();
+                    this.submitBtn.classList.remove('loading');
+                    this.passwordStrength.classList.remove('visible');
+                    
+                    // Clear all field states
+                    Object.keys(this.inputs).forEach(fieldName => {
+                        this.inputs[fieldName].style.borderColor = 'rgba(255, 255, 255, 0.1)';
+                        this.inputs[fieldName].style.boxShadow = 'none';
+                        this.clearError(fieldName);
+                    });
+                }, 3000);
+            }
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            new FormValidator();
+        });
+        
+        // Add dynamic cursor effects
+        document.addEventListener('mousemove', (e) => {
+            const cursor = document.querySelector('.neural-bg::before');
+            const x = (e.clientX / window.innerWidth) * 100;
+            const y = (e.clientY / window.innerHeight) * 100;
+            
+            document.documentElement.style.setProperty('--mouse-x', x + '%');
+            document.documentElement.style.setProperty('--mouse-y', y + '%');
+        });
+    </script>
+</body>
+</html>
